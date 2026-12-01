@@ -1,432 +1,252 @@
--- ============================================================
---  GATITO HUB - CANDY + ENVY EDITION
--- ============================================================
-local GATITO_BRAND = "Gatito Hub"
-local GATITO_SUB = "Candy + Envy Edition"
+-- ==============================================================================
+--   GATITO HUB PREMIUM - MM2 (COM VOO SHERIFF, INOCENTE E TOUCH FLING)
+-- ==============================================================================
 
 local Players = game:GetService("Players")
+local LocalPlayer = Players.LocalPlayer
+local Workspace = game:GetService("Workspace")
 local RunService = game:GetService("RunService")
-local UIS = game:GetService("UserInputService")
-local TS = game:GetService("TweenService")
-local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Lighting = game:GetService("Lighting")
-local Camera = workspace.CurrentCamera
+local UserInputService = game:GetService("UserInputService")
+local Camera = Workspace.CurrentCamera
+local VirtualUser = game:GetService("VirtualUser")
 
-local LP = Players.LocalPlayer
 local env = (getgenv and getgenv()) or _G
-
-if env.__GatitoCandyEnvyCleanup then
-	pcall(env.__GatitoCandyEnvyCleanup)
+if env.__GatitoHubMM2Cleanup then
+	pcall(env.__GatitoHubMM2Cleanup)
 end
 
-local Conns = {}
-local function track(conn)
-	if conn then
-		table.insert(Conns, conn)
+-- Anti-AFK Blindado
+pcall(function()
+	LocalPlayer.Idled:Connect(function()
+		VirtualUser:Button2Down(Vector2.new(0, 0), Camera.CFrame)
+		task.wait(1)
+		VirtualUser:Button2Up(Vector2.new(0, 0), Camera.CFrame)
+	end)
+end)
+
+pcall(function()
+	if LocalPlayer.PlayerGui:FindFirstChild("GatitoHubGui") then
+		LocalPlayer.PlayerGui.GatitoHubGui:Destroy()
 	end
-	return conn
-end
-
-local IsMobile = UIS.TouchEnabled and not UIS.MouseEnabled
-local GUI_W = IsMobile and 268 or 296
-local GUI_H = IsMobile and 315 or 355
-local HDR_H = IsMobile and 46 or 52
-local PAD = IsMobile and 8 or 10
-local ROW_H = IsMobile and 30 or 33
-local SECTION_H = IsMobile and 15 or 17
-local PAGE_TOP = HDR_H + (IsMobile and 7 or 9)
-local PAGE_BOTTOM = PAGE_TOP + (IsMobile and 8 or 10)
-local PROGRESS_H = 40
-
-local GATITO_COLORS = {
-	BG = Color3.fromRGB(0, 0, 0),
-	PANEL = Color3.fromRGB(5, 5, 7),
-	CARD = Color3.fromRGB(9, 9, 12),
-	INPUT = Color3.fromRGB(255, 255, 255),
-	ACCENT = Color3.fromRGB(255, 45, 145),
-	ICE = Color3.fromRGB(95, 225, 255),
-	SECONDARY = Color3.fromRGB(255, 210, 80),
-	TEXT = Color3.fromRGB(255, 255, 255),
-	MUTED = Color3.fromRGB(165, 175, 190),
-	STROKE = Color3.fromRGB(32, 34, 44),
-	OFF = Color3.fromRGB(24, 24, 30),
-}
-
-local NS = 28
-local CS = 54
-local LAGGER_SPEED = 24
-local LAGGER_CARRY_SPEED = 46
-
-local speedMode = false
-local laggerToggled = false
-local laggerPhase = 0
-local uiLocked = false
-local _anyKeyListening = false
-local modeValLbl
-
-local autoSwingEnabled = true
-local batCounterEnabled = false
-local medusaCounterEnabled = false
-local autoBatEnabled = false
-local aimbotKeyBtn
-local setAutoBatVisual
-
-local autoLeftEnabled = false
-local autoRightEnabled = false
-local autoLeftToggle
-local autoRightToggle
-
-local autoTPEnabled = false
-local autoTPHeight = 18
-local infJumpEnabled = false
-local unwalkEnabled = false
-local antiRagdollEnabled = false
-local setAutoTPVisual
-local setInfJumpVisual
-local setUnwalkVisual
-local setAntiRagVisual
-
-local CONFIG_AUTO_STEAL = {
-	AUTO_STEAL_ENABLED = false,
-	STEAL_RANGE = 16,
-	PRIME_RANGE = 45,
-	HOLD_MIN = 0.08,
-	HOLD_MAX = 1.35,
-	ENTRY_DELAY = 0.03,
-	COOLDOWN = 0.2,
-}
-
-local plots = workspace:FindFirstChild("Plots")
-local AnimalsData = {}
-local syncRemotes = nil
-local plotAnimalSync = { caches = {}, connections = {} }
-local allAnimalsCache = {}
-local PromptMemoryCache = {}
-local InternalStealCache = {}
-local stealConnection = nil
-
-local StealState = {
-	active = false,
-	startTime = 0,
-	phase = "idle",
-	label = "",
-	lastResult = "",
-	lastResultTime = 0,
-}
-
-local progressFill, progressPct, progressRadLbl
-local progressLastFill = 0
-
-local function getChar()
-	return LP.Character
-end
-
-local function getHRP()
-	local c = getChar()
-	return c and c:FindFirstChild("HumanoidRootPart")
-end
-
-local function getHum()
-	local c = getChar()
-	return c and c:FindFirstChildOfClass("Humanoid")
-end
-
-local function refreshModeLabel()
-	if not modeValLbl then return end
-	if laggerToggled and laggerPhase == 1 then
-		modeValLbl.Text = "Lagger Speed"
-		modeValLbl.TextColor3 = GATITO_COLORS.SECONDARY
-	elseif laggerToggled and laggerPhase == 2 then
-		modeValLbl.Text = "Lagger Carry"
-		modeValLbl.TextColor3 = GATITO_COLORS.ICE
-	elseif speedMode then
-		modeValLbl.Text = "Carry"
-		modeValLbl.TextColor3 = GATITO_COLORS.ICE
-	else
-		modeValLbl.Text = "Normal"
-		modeValLbl.TextColor3 = GATITO_COLORS.ACCENT
+	if LocalPlayer.PlayerGui:FindFirstChild("GatitoNotifications") then
+		LocalPlayer.PlayerGui.GatitoNotifications:Destroy()
 	end
+end)
+
+if not ReplicatedStorage:FindFirstChild("juisdfj0i32i0eidsuf0iok") then
+	local detection = Instance.new("Decal")
+	detection.Name = "juisdfj0i32i0eidsuf0iok"
+	detection.Parent = ReplicatedStorage
 end
 
-local unwalkConn = nil
-local function startUnwalk()
-	if unwalkConn then return end
-	unwalkConn = RunService.Stepped:Connect(function()
-		local c = getChar()
-		local hum = c and c:FindFirstChildOfClass("Humanoid")
-		if hum then
-			for _, trackAnim in ipairs(hum:GetPlayingAnimationTracks()) do
-				trackAnim:Stop(0)
+-- Sistema de Notificações Toast
+local NotificationHolder = Instance.new("ScreenGui")
+NotificationHolder.Name = "GatitoNotifications"
+NotificationHolder.Parent = LocalPlayer.PlayerGui
+NotificationHolder.ResetOnSpawn = false
+
+local function SendNotification(title, message, duration)
+	task.spawn(function()
+		duration = duration or 3
+		local notif = Instance.new("Frame")
+		notif.Size = UDim2.new(0, 240, 0, 45)
+		notif.Position = UDim2.new(1, -250, 0.85, 0)
+		notif.BackgroundColor3 = Color3.fromRGB(35, 12, 55)
+		notif.BorderSizePixel = 0
+		notif.Parent = NotificationHolder
+
+		local corner = Instance.new("UICorner")
+		corner.CornerRadius = UDim.new(0, 6)
+		corner.Parent = notif
+
+		local stroke = Instance.new("UIStroke")
+		stroke.Color = Color3.fromRGB(180, 70, 255)
+		stroke.Thickness = 1.2
+		stroke.Parent = notif
+
+		local tLabel = Instance.new("TextLabel")
+		tLabel.Size = UDim2.new(1, -8, 0, 18)
+		tLabel.Position = UDim2.new(0, 4, 0, 3)
+		tLabel.BackgroundTransparency = 1
+		tLabel.Font = Enum.Font.GothamBold
+		tLabel.Text = title
+		tLabel.TextColor3 = Color3.fromRGB(240, 210, 255)
+		tLabel.TextSize = 12
+		tLabel.TextXAlignment = Enum.TextXAlignment.Left
+		tLabel.Parent = notif
+
+		local mLabel = Instance.new("TextLabel")
+		mLabel.Size = UDim2.new(1, -8, 0, 18)
+		mLabel.Position = UDim2.new(0, 4, 0, 22)
+		mLabel.BackgroundTransparency = 1
+		mLabel.Font = Enum.Font.Gotham
+		mLabel.Text = message
+		mLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+		mLabel.TextSize = 10
+		mLabel.TextXAlignment = Enum.TextXAlignment.Left
+		mLabel.Parent = notif
+
+		task.wait(duration)
+		pcall(function() notif:Destroy() end)
+	end)
+end
+
+-- Interface Principal Estilizada
+local ScreenGui = Instance.new("ScreenGui")
+ScreenGui.Name = "GatitoHubGui"
+ScreenGui.Parent = LocalPlayer.PlayerGui
+ScreenGui.ResetOnSpawn = false
+
+local ToggleButton = Instance.new("TextButton")
+ToggleButton.Name = "ToggleButton"
+ToggleButton.Parent = ScreenGui
+ToggleButton.BackgroundColor3 = Color3.fromRGB(45, 0, 75)
+ToggleButton.Position = UDim2.new(0.05, 0, 0.1, 0)
+ToggleButton.Size = UDim2.new(0, 50, 0, 50)
+ToggleButton.Font = Enum.Font.FredokaOne
+ToggleButton.Text = "🐾"
+ToggleButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+ToggleButton.TextSize = 22
+ToggleButton.Draggable = true
+ToggleButton.Visible = false
+
+local ToggleCorner = Instance.new("UICorner")
+ToggleCorner.CornerRadius = UDim.new(1, 0)
+ToggleCorner.Parent = ToggleButton
+
+local MainFrame = Instance.new("Frame")
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(18, 18, 28)
+MainFrame.Position = UDim2.new(0.25, 0, 0.15, 0)
+MainFrame.Size = UDim2.new(0, 440, 0, 620)
+MainFrame.Visible = false
+MainFrame.Draggable = true
+MainFrame.Active = true
+
+local MainCorner = Instance.new("UICorner")
+MainCorner.CornerRadius = UDim.new(0, 10)
+MainCorner.Parent = MainFrame
+
+local TopBar = Instance.new("Frame")
+TopBar.Parent = MainFrame
+TopBar.BackgroundColor3 = Color3.fromRGB(35, 8, 60)
+TopBar.Size = UDim2.new(1, 0, 0, 40)
+
+local TopCorner = Instance.new("UICorner")
+TopCorner.CornerRadius = UDim.new(0, 10)
+TopCorner.Parent = TopBar
+
+local Title = Instance.new("TextLabel")
+Title.Parent = TopBar
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0.03, 0, 0, 0)
+Title.Size = UDim2.new(0.75, 0, 1, 0)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "🐾 Gatito Hub | MM2"
+Title.TextColor3 = Color3.fromRGB(235, 210, 255)
+Title.TextSize = 12
+Title.TextXAlignment = Enum.TextXAlignment.Left
+
+local CloseBtn = Instance.new("TextButton")
+CloseBtn.Parent = TopBar
+CloseBtn.BackgroundColor3 = Color3.fromRGB(180, 20, 40)
+CloseBtn.Position = UDim2.new(0.92, 0, 0.2, 0)
+CloseBtn.Size = UDim2.new(0, 24, 0, 24)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "X"
+CloseBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+CloseBtn.TextSize = 12
+
+local CloseCorner = Instance.new("UICorner")
+CloseCorner.CornerRadius = UDim.new(0, 6)
+CloseCorner.Parent = CloseBtn
+
+local Page = Instance.new("ScrollingFrame")
+Page.Parent = MainFrame
+Page.BackgroundTransparency = 1
+Page.Position = UDim2.new(0.03, 0, 0.12, 0)
+Page.Size = UDim2.new(0.94, 0, 0.85, 0)
+Page.CanvasSize = UDim2.new(0, 0, 0, 840)
+Page.ScrollBarThickness = 3
+
+local UIList = Instance.new("UIListLayout")
+UIList.Parent = Page
+UIList.SortOrder = Enum.SortOrder.LayoutOrder
+UIList.Padding = UDim.new(0, 10)
+
+local function CreateBtn(text, color)
+	local btn = Instance.new("TextButton")
+	btn.Parent = Page
+	btn.BackgroundColor3 = color or Color3.fromRGB(65, 20, 105)
+	btn.Size = UDim2.new(1, 0, 0, 42)
+	btn.Font = Enum.Font.GothamBold
+	btn.Text = text
+	btn.TextColor3 = Color3.fromRGB(255, 255, 255)
+	btn.TextSize = 12
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 6)
+	corner.Parent = btn
+
+	return btn
+end
+
+-- ==============================================================================
+--   SISTEMA DE TOUCH FLING (CORRIGIDO + FLING MURDER / FLING SHERIFF)
+-- ==============================================================================
+local hiddenfling = false
+local activeRoleTarget = nil -- "Murder", "Sheriff" ou nil
+local flingVelocityMult = 50000
+local flingVerticalBoost = 50000
+local flingAngularBoost = 50000
+local movelStepSize = 0.35
+local minHealthToAbort = 45
+local maxSingleHitDrop = 35
+local savedRoleOriginCFrame = nil
+local flingRunToken = 0
+local updateFlingButtonsUI = nil
+local noclipActive = false
+
+local function getHRP(plr)
+	local targetPlr = plr or LocalPlayer
+	local char = targetPlr.Character
+	return char and (char:FindFirstChild("HumanoidRootPart") or char:FindFirstChild("Torso") or char:FindFirstChild("UpperTorso"))
+end
+
+local function getHum(plr)
+	local targetPlr = plr or LocalPlayer
+	local char = targetPlr.Character
+	return char and char:FindFirstChildOfClass("Humanoid")
+end
+
+local function playerHasRoleTool(plr, roleName)
+	local containers = { plr:FindFirstChildOfClass("Backpack"), plr.Character }
+	for _, container in ipairs(containers) do
+		if container then
+			for _, item in ipairs(container:GetChildren()) do
+				if item:IsA("Tool") then
+					local n = item.Name:lower()
+					if roleName == "Murder" and n:find("knife") then
+						return true
+					elseif roleName == "Sheriff" and (n:find("gun") or n:find("revolver")) then
+						return true
+					end
+				end
 			end
 		end
-	end)
-	track(unwalkConn)
+	end
+	return false
 end
 
-local function stopUnwalk()
-	if unwalkConn then
-		unwalkConn:Disconnect()
-		unwalkConn = nil
-	end
-end
-
-local function setupMedusa(char)
-	if not char or not medusaCounterEnabled then return end
-	for _, part in ipairs(char:GetDescendants()) do
-		if part:IsA("BasePart") then
-			part.Anchored = false
-		end
-	end
-end
-
-local function startBatAimbot()
-	autoBatEnabled = true
-	if aimbotKeyBtn then
-		aimbotKeyBtn.BackgroundColor3 = GATITO_COLORS.ICE
-	end
-	if setAutoBatVisual then
-		setAutoBatVisual(true)
-	end
-end
-
-local function stopBatAimbot()
-	autoBatEnabled = false
-	if aimbotKeyBtn then
-		aimbotKeyBtn.BackgroundColor3 = GATITO_COLORS.INPUT
-	end
-	if setAutoBatVisual then
-		setAutoBatVisual(false)
-	end
-end
-
-local function startAutoLeft()
-	autoLeftEnabled = true
-end
-
-local function stopAutoLeft()
-	autoLeftEnabled = false
-end
-
-local function startAutoRight()
-	autoRightEnabled = true
-end
-
-local function stopAutoRight()
-	autoRightEnabled = false
-end
-
-local function runDrop()
-	local hrp = getHRP()
-	if hrp then
-		hrp.CFrame = hrp.CFrame * CFrame.new(0, 3, 0)
-	end
-end
-
-local function runTPFloor()
-	local hrp = getHRP()
-	if hrp then
-		hrp.CFrame = hrp.CFrame * CFrame.new(0, -math.max(autoTPHeight, 4), 0)
-	end
-end
-
-local prevFOV = Camera and Camera.FieldOfView or 70
-local function enableStretchRez()
-	if workspace.CurrentCamera then
-		prevFOV = workspace.CurrentCamera.FieldOfView
-		workspace.CurrentCamera.FieldOfView = 107
-	end
-end
-
-local function disableStretchRez()
-	if workspace.CurrentCamera then
-		workspace.CurrentCamera.FieldOfView = prevFOV or 70
-	end
-end
-
-local antiLagSaved = {}
-local function enableAntiLag()
-	antiLagSaved = {
-		GlobalShadows = Lighting.GlobalShadows,
-		FogEnd = Lighting.FogEnd,
-	}
-	Lighting.GlobalShadows = false
-	Lighting.FogEnd = 1e6
-	for _, v in ipairs(workspace:GetDescendants()) do
-		if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Beam") then
-			v.Enabled = false
-		end
-	end
-end
-
-local function disableAntiLag()
-	if antiLagSaved.GlobalShadows ~= nil then
-		Lighting.GlobalShadows = antiLagSaved.GlobalShadows
-	end
-	if antiLagSaved.FogEnd ~= nil then
-		Lighting.FogEnd = antiLagSaved.FogEnd
-	end
-	for _, v in ipairs(workspace:GetDescendants()) do
-		if v:IsA("ParticleEmitter") or v:IsA("Trail") or v:IsA("Beam") then
-			v.Enabled = true
-		end
-	end
-end
-
-track(RunService.Heartbeat:Connect(function()
-	local hum = getHum()
-	if not hum then return end
-	if laggerToggled and laggerPhase == 1 then
-		hum.WalkSpeed = LAGGER_SPEED
-	elseif laggerToggled and laggerPhase == 2 then
-		hum.WalkSpeed = LAGGER_CARRY_SPEED
-	elseif speedMode then
-		hum.WalkSpeed = CS
-	else
-		hum.WalkSpeed = NS
-	end
-	if antiRagdollEnabled then
-		hum:SetStateEnabled(Enum.HumanoidStateType.Ragdoll, false)
-		hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
-	end
-end))
-
-track(UIS.JumpRequest:Connect(function()
-	if infJumpEnabled then
-		local hum = getHum()
-		if hum then
-			hum:ChangeState(Enum.HumanoidStateType.Jumping)
-		end
-	end
-end))
-function initializeAutoStealSync()
-	if not plots then plots = workspace:FindFirstChild("Plots") end
-	local ok = pcall(function()
-		local Packages = ReplicatedStorage:FindFirstChild("Packages")
-		local Datas = ReplicatedStorage:FindFirstChild("Datas")
-		if Packages and Datas then
-			local animMod = Datas:FindFirstChild("Animals")
-			if animMod then AnimalsData = require(animMod) end
-			local folder = Packages:FindFirstChild("Synchronizer")
-			if folder then
-				syncRemotes = {
-					channelFolder = folder:FindFirstChild("Channel"),
-					routeRemote = folder:FindFirstChild("CommunicationRoute"),
-					requestData = folder:FindFirstChild("RequestData"),
-				}
-			end
-		end
-	end)
-	return ok and syncRemotes ~= nil
-end
-
-function splitSyncPath(path)
-	if typeof(path) == "table" then return path end
-	local out = {}
-	for part in string.gmatch(tostring(path), "[^%.]+") do
-		table.insert(out, tonumber(part) or part)
-	end
-	return out
-end
-
-function resolveSyncPath(path, root)
-	local current, parent, key = root, nil, nil
-	for _, part in ipairs(splitSyncPath(path)) do
-		parent = current
-		key = part
-		current = current and current[part] or nil
-	end
-	return current, parent, key
-end
-
-function applyPlotSyncDiff(channelName, packet)
-	local cache = plotAnimalSync.caches[channelName]
-	if typeof(cache) ~= "table" or typeof(packet) ~= "table" then return end
-	local path, action, a, b = packet[1], packet[2], packet[3], packet[4]
-	local current, parent, key = resolveSyncPath(path, cache)
-	if action == "Changed" and parent ~= nil then
-		parent[key] = a
-	elseif action == "ArrayInsert" and current ~= nil then
-		table.insert(current, b, a)
-	elseif action == "ArrayRemoved" and current ~= nil then
-		table.remove(current, b)
-	elseif action == "DictionaryInsert" and current ~= nil then
-		current[b] = a
-	elseif action == "DictionaryRemoved" and current ~= nil then
-		current[b] = nil
-	end
-end
-
-function attachPlotChannel(remote)
-	if not syncRemotes or plotAnimalSync.connections[remote] or not plots then return end
-	local channelName = tostring(remote.Name)
-	if not plots:FindFirstChild(channelName) then return end
-	if plotAnimalSync.caches[channelName] == nil then
-		if syncRemotes.requestData then
-			local ok, data = pcall(function() return syncRemotes.requestData:InvokeServer(channelName) end)
-			plotAnimalSync.caches[channelName] = (ok and typeof(data) == "table") and data or {}
-		else
-			plotAnimalSync.caches[channelName] = {}
-		end
-	end
-	plotAnimalSync.connections[remote] = track(remote.OnClientEvent:Connect(function(queue)
-		if typeof(queue) == "table" then
-			for _, packet in ipairs(queue) do applyPlotSyncDiff(channelName, packet) end
-		end
-	end))
-end
-
-function startAutoStealSync()
-	if not initializeAutoStealSync() then return false end
-	if syncRemotes.channelFolder then
-		for _, child in ipairs(syncRemotes.channelFolder:GetChildren()) do
-			if child:IsA("RemoteEvent") then attachPlotChannel(child) end
-		end
-		track(syncRemotes.channelFolder.ChildAdded:Connect(function(child)
-			if child:IsA("RemoteEvent") then attachPlotChannel(child) end
-		end))
-	end
-	return true
-end
-
-function getPlotOwner(plot)
-	local sign = plot:FindFirstChild("PlotSign")
-	if sign then
-		local yb = sign:FindFirstChild("YourBase")
-		if yb and yb:IsA("BillboardGui") and yb.Enabled == true then
-			return LP.DisplayName
-		end
-		local frame = sign:FindFirstChild("SurfaceGui") and sign.SurfaceGui:FindFirstChild("Frame")
-		local label = frame and frame:FindFirstChild("TextLabel")
-		if label and label.Text ~= "" and label.Text ~= "Empty Base" then
-			return label.Text:gsub("'s [Bb]ase$", ""):gsub("%s+$", "")
-		end
-	end
-	return nil
-end
-
-function isMyBaseAnimal(animalData)
-	if not animalData or not animalData.plot or not plots then return false end
-	local plot = plots:FindFirstChild(animalData.plot)
-	if not plot then return false end
-	local owner = getPlotOwner(plot)
-	return owner == LP.DisplayName or owner == LP.Name
-end
-
-function findProximityPromptForAnimal(animalData)
-	if not animalData or not plots then return nil end
-	local cached = PromptMemoryCache[animalData.uid]
-	if cached and cached.Parent then return cached end
-	local plot = plots:FindFirstChild(animalData.plot)
-	local podiums = plot and plot:FindFirstChild("AnimalPodiums")
-	local podium = podiums and podiums:FindFirstChild(animalData.slot)
-	local base = podium and podium:FindFirstChild("Base")
-	local spawn = base and base:FindFirstChild("Spawn")
-	local attach = spawn and spawn:FindFirstChild("PromptAttachment")
-	if attach then
-		for _, p in ipairs(attach:GetChildren()) do
-			if p:IsA("ProximityPrompt") then
-				PromptMemoryCache[animalData.uid] = p
+local function findRoleTarget(roleName)
+	for _, p in ipairs(Players:GetPlayers()) do
+		if p ~= LocalPlayer and p.Character then
+			local hrp = getHRP(p)
+			local hum = getHum(p)
+			if hrp and hum and hum.Health > 0 and playerHasRoleTool(p, roleName) then
 				return p
 			end
 		end
@@ -434,509 +254,773 @@ function findProximityPromptForAnimal(animalData)
 	return nil
 end
 
-function getAnimalPosition(animalData)
-	if not animalData or not plots then return nil end
-	local plot = plots:FindFirstChild(animalData.plot)
-	local podiums = plot and plot:FindFirstChild("AnimalPodiums")
-	local podium = podiums and podiums:FindFirstChild(animalData.slot)
-	return podium and podium:GetPivot().Position or nil
-end
-
-function distToAnimal(animalData)
-	local hrp = getHRP()
-	if not hrp then return math.huge end
-	local pos = getAnimalPosition(animalData)
-	if not pos then return math.huge end
-	return (hrp.Position - pos).Magnitude
-end
-
-function pickClosest()
-	local hrp = getHRP()
-	if not hrp then return nil end
-	local best, bestDist = nil, math.huge
-	for _, animalData in ipairs(allAnimalsCache) do
-		if isMyBaseAnimal(animalData) then continue end
-		local pos = getAnimalPosition(animalData)
-		if not pos then continue end
-		local dist = (hrp.Position - pos).Magnitude
-		if dist > CONFIG_AUTO_STEAL.PRIME_RANGE then continue end
-		if dist < bestDist then bestDist = dist; best = animalData end
+local function setCharacterCollide(char, state)
+	if not char then return end
+	for _, part in ipairs(char:GetDescendants()) do
+		if part:IsA("BasePart") then
+			part.CanCollide = state
+		end
 	end
-	return best
 end
 
-function buildStealCallbacks(prompt)
-	if InternalStealCache[prompt] then return end
-	local data = { holdCallbacks = {}, triggerCallbacks = {}, ready = true }
-	if getconnections then
+local function zeroCharacterVelocities(char, hrp)
+	if hrp then
 		pcall(function()
-			for _, conn in ipairs(getconnections(prompt.PromptButtonHoldBegan)) do
-				if type(conn.Function) == "function" then table.insert(data.holdCallbacks, conn.Function) end
-			end
-			for _, conn in ipairs(getconnections(prompt.Triggered)) do
-				if type(conn.Function) == "function" then table.insert(data.triggerCallbacks, conn.Function) end
-			end
+			hrp.AssemblyAngularVelocity = Vector3.zero
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.RotVelocity = Vector3.zero
+			hrp.Velocity = Vector3.zero
 		end)
 	end
-	InternalStealCache[prompt] = data
-end
-
-function executeStealAsync(prompt, animalData)
-	local data = InternalStealCache[prompt]
-	if not data or not data.ready then return false end
-	data.ready = false
-	local label = (animalData and animalData.name) or "Animal"
-	StealState.active = true
-	StealState.startTime = tick()
-	StealState.phase = "holding"
-	StealState.label = label
-	task.spawn(function()
-		pcall(function()
-			for _, fn in ipairs(data.holdCallbacks) do task.spawn(fn) end
-			if #data.holdCallbacks == 0 and prompt.InputHoldBegin then prompt:InputHoldBegin() end
-		end)
-		task.wait(CONFIG_AUTO_STEAL.HOLD_MIN)
-		StealState.phase = "waitingRange"
-		local alreadyInRange = animalData and (distToAnimal(animalData) <= CONFIG_AUTO_STEAL.STEAL_RANGE) or true
-		local fired = false
-		while true do
-			local elapsed = tick() - StealState.startTime
-			if elapsed > CONFIG_AUTO_STEAL.HOLD_MAX or not prompt.Parent then break end
-			if not animalData or distToAnimal(animalData) <= CONFIG_AUTO_STEAL.STEAL_RANGE then
-				if not alreadyInRange then task.wait(CONFIG_AUTO_STEAL.ENTRY_DELAY) end
+	if char then
+		for _, part in ipairs(char:GetDescendants()) do
+			if part:IsA("BasePart") then
 				pcall(function()
-					for _, fn in ipairs(data.triggerCallbacks) do task.spawn(fn) end
-					if #data.triggerCallbacks == 0 and fireproximityprompt then fireproximityprompt(prompt) end
-					if #data.holdCallbacks == 0 and prompt.InputHoldEnd then prompt:InputHoldEnd() end
+					part.AssemblyAngularVelocity = Vector3.zero
+					part.AssemblyLinearVelocity = Vector3.zero
+					part.RotVelocity = Vector3.zero
+					part.Velocity = Vector3.zero
 				end)
-				fired = true
-				break
-			end
-			task.wait(0.05)
-		end
-		StealState.lastResult = fired and ("Stole " .. label) or ("Missed: " .. label)
-		StealState.phase = fired and "success" or "failed"
-		StealState.active = false
-		StealState.lastResultTime = tick()
-		task.wait(CONFIG_AUTO_STEAL.COOLDOWN)
-		data.ready = true
-	end)
-	return true
-end
-
-function attemptSteal(prompt, animalData)
-	if not prompt or not prompt.Parent then return false end
-	buildStealCallbacks(prompt)
-	return executeStealAsync(prompt, animalData)
-end
-
-function scanAllPlots()
-	if not plots then plots = workspace:FindFirstChild("Plots") end
-	if not plots then return 0 end
-	local newCache = {}
-	for _, plot in ipairs(plots:GetChildren()) do
-		local cache = plotAnimalSync.caches[plot.Name]
-		local animalList = cache and cache.AnimalList
-		if typeof(animalList) == "table" then
-			for slot, animalData in pairs(animalList) do
-				if typeof(animalData) == "table" then
-					local animalName = animalData.Index
-					local animalInfo = AnimalsData[animalName]
-					table.insert(newCache, {
-						name = (animalInfo and animalInfo.DisplayName) or tostring(animalName or "Animal"),
-						plot = plot.Name,
-						slot = tostring(slot),
-						uid = plot.Name .. "_" .. tostring(slot),
-					})
-				end
 			end
 		end
 	end
-	allAnimalsCache = newCache
-	return #allAnimalsCache
 end
 
-function startAutoSteal()
-	if stealConnection then return end
-	stealConnection = RunService.Heartbeat:Connect(function()
-		if not CONFIG_AUTO_STEAL.AUTO_STEAL_ENABLED or StealState.active then return end
-		local target = pickClosest()
-		if target then
-			local prompt = PromptMemoryCache[target.uid]
-			if not prompt or not prompt.Parent then prompt = findProximityPromptForAnimal(target) end
-			if prompt and prompt.Enabled then
-				attemptSteal(prompt, target)
+local function stopTouchOnly()
+	local char = LocalPlayer.Character
+	local hrp = getHRP(LocalPlayer)
+	local hum = getHum(LocalPlayer)
+	savedRoleOriginCFrame = nil
+	zeroCharacterVelocities(char, hrp)
+	if hum then
+		pcall(function()
+			hum.PlatformStand = false
+			hum.Sit = false
+			hum:Move(Vector3.zero, false)
+		end)
+	end
+	if not noclipActive then
+		setCharacterCollide(char, true)
+	end
+	if updateFlingButtonsUI then updateFlingButtonsUI() end
+end
+
+local function returnToRoleOriginAndStop()
+	local char = LocalPlayer.Character
+	local hrp = getHRP(LocalPlayer)
+	local hum = getHum(LocalPlayer)
+	local origin = savedRoleOriginCFrame
+	savedRoleOriginCFrame = nil
+
+	if char and hrp then
+		pcall(function()
+			hrp.Anchored = true
+			if origin then
+				hrp.CFrame = origin
+			end
+		end)
+
+		for _ = 1, 5 do
+			zeroCharacterVelocities(char, hrp)
+			if origin then
+				pcall(function()
+					hrp.CFrame = origin
+				end)
+			end
+			RunService.Heartbeat:Wait()
+		end
+
+		if hum then
+			pcall(function()
+				hum.PlatformStand = false
+				hum.Sit = false
+				hum:Move(Vector3.zero, false)
+			end)
+		end
+
+		pcall(function()
+			hrp.Anchored = false
+			if origin then
+				hrp.CFrame = origin
+			end
+		end)
+		zeroCharacterVelocities(char, hrp)
+
+		if not noclipActive then
+			setCharacterCollide(char, true)
+		end
+	end
+
+	if updateFlingButtonsUI then updateFlingButtonsUI() end
+end
+
+local function finishFlingMode(shouldReturnToOrigin, notifyMsg)
+	flingRunToken += 1
+	hiddenfling = false
+	activeRoleTarget = nil
+
+	if shouldReturnToOrigin then
+		returnToRoleOriginAndStop()
+	else
+		stopTouchOnly()
+	end
+
+	if notifyMsg then
+		SendNotification("Touch Fling", notifyMsg, 2)
+	end
+end
+
+local function runTouchFlingLoop(myToken, roleFilter)
+	local movel = movelStepSize
+	local startHum = getHum(LocalPlayer)
+	local lastHealth = startHum and startHum.Health or 100
+
+	while hiddenfling and myToken == flingRunToken do
+		RunService.Heartbeat:Wait()
+		if not hiddenfling or myToken ~= flingRunToken then break end
+
+		local c = LocalPlayer.Character
+		local hrp = getHRP(LocalPlayer)
+		local hum = getHum(LocalPlayer)
+		if not c or not hrp or not hum or hum.Health <= 0 then break end
+
+		local hpDrop = lastHealth - hum.Health
+		lastHealth = hum.Health
+		if hum.Health < minHealthToAbort or hpDrop >= maxSingleHitDrop then
+			finishFlingMode(roleFilter ~= nil, "Defesa ativada por dano!")
+			return
+		end
+
+		if roleFilter then
+			local targetPlr = findRoleTarget(roleFilter)
+			local targetHRP = targetPlr and getHRP(targetPlr)
+			local targetHum = targetPlr and getHum(targetPlr)
+			if not targetPlr or not targetHRP or not targetHum or targetHum.Health <= 0 then
+				finishFlingMode(true, roleFilter .. " saiu ou morreu!")
 				return
 			end
+
+			setCharacterCollide(c, false)
+			local delta = targetHRP.Position - hrp.Position
+			local dist = delta.Magnitude
+			if dist > 2.2 then
+				local nextPos = hrp.Position:Lerp(targetHRP.Position + Vector3.new(0, 0.4, 0), 0.55)
+				hrp.CFrame = CFrame.new(nextPos, targetHRP.Position)
+			else
+				hrp.CFrame = CFrame.new(targetHRP.Position, targetHRP.Position + hrp.CFrame.LookVector)
+			end
 		end
-		local hrp = getHRP()
+
+		local vel = hrp.Velocity
+		local angVel = hrp.AssemblyAngularVelocity
+		hrp.Velocity = vel * flingVelocityMult + Vector3.new(0, flingVerticalBoost, 0)
+		hrp.AssemblyAngularVelocity = Vector3.new(flingAngularBoost, flingAngularBoost, flingAngularBoost)
+
+		RunService.RenderStepped:Wait()
+		if not hiddenfling or myToken ~= flingRunToken then break end
+		hrp = getHRP(LocalPlayer)
 		if hrp then
-			for _, obj in ipairs(workspace:GetDescendants()) do
-				if obj:IsA("ProximityPrompt") and obj.Enabled then
-					local part = obj.Parent and obj.Parent:IsA("BasePart") and obj.Parent
-						or (obj.Parent and obj.Parent.Parent and obj.Parent.Parent:IsA("BasePart") and obj.Parent.Parent)
-					if part and (part.Position - hrp.Position).Magnitude <= CONFIG_AUTO_STEAL.STEAL_RANGE then
-						attemptSteal(obj, nil)
-						break
+			hrp.Velocity = vel
+			hrp.AssemblyAngularVelocity = angVel
+		end
+
+		RunService.Stepped:Wait()
+		if not hiddenfling or myToken ~= flingRunToken then break end
+		hrp = getHRP(LocalPlayer)
+		if hrp then
+			hrp.Velocity = vel + Vector3.new(0, movel, 0)
+			movel = -movel
+		end
+	end
+
+	if myToken == flingRunToken and hiddenfling then
+		finishFlingMode(roleFilter ~= nil)
+	end
+end
+
+local touchFlingBtn = CreateBtn("💥 Touch Fling (Livre): OFF", Color3.fromRGB(75, 25, 125))
+local flingMurderBtn = CreateBtn("🔪 Fling Murder (Touch): OFF", Color3.fromRGB(95, 22, 42))
+local flingSheriffBtn = CreateBtn("🔫 Fling Sheriff (Touch): OFF", Color3.fromRGB(25, 52, 95))
+
+updateFlingButtonsUI = function()
+	local freeActive = hiddenfling and (activeRoleTarget == nil)
+	touchFlingBtn.Text = freeActive and "💥 Touch Fling (Livre): ON" or "💥 Touch Fling (Livre): OFF"
+	touchFlingBtn.BackgroundColor3 = freeActive and Color3.fromRGB(155, 55, 245) or Color3.fromRGB(75, 25, 125)
+
+	local murderActive = activeRoleTarget == "Murder"
+	flingMurderBtn.Text = murderActive and "🔪 Fling Murder (Touch): ON" or "🔪 Fling Murder (Touch): OFF"
+	flingMurderBtn.BackgroundColor3 = murderActive and Color3.fromRGB(220, 45, 75) or Color3.fromRGB(95, 22, 42)
+
+	local sheriffActive = activeRoleTarget == "Sheriff"
+	flingSheriffBtn.Text = sheriffActive and "🔫 Fling Sheriff (Touch): ON" or "🔫 Fling Sheriff (Touch): OFF"
+	flingSheriffBtn.BackgroundColor3 = sheriffActive and Color3.fromRGB(45, 125, 235) or Color3.fromRGB(25, 52, 95)
+end
+
+local function startFreeTouchFling()
+	local hrp = getHRP(LocalPlayer)
+	local hum = getHum(LocalPlayer)
+	if not hrp or not hum or hum.Health <= 0 then
+		SendNotification("Touch Fling", "Personagem indisponível!", 2)
+		return
+	end
+
+	flingRunToken += 1
+	local myToken = flingRunToken
+	activeRoleTarget = nil
+	savedRoleOriginCFrame = nil
+	hiddenfling = true
+	updateFlingButtonsUI()
+	SendNotification("Touch Fling", "Touch Fling Livre ATIVADO (sem retorno)!", 2)
+
+	local thread = coroutine.create(function()
+		runTouchFlingLoop(myToken, nil)
+	end)
+	coroutine.resume(thread)
+end
+
+local function startRoleTouchFling(roleName)
+	local hrp = getHRP(LocalPlayer)
+	local hum = getHum(LocalPlayer)
+	local targetPlr = findRoleTarget(roleName)
+
+	if not hrp or not hum or hum.Health <= 0 or not targetPlr then
+		SendNotification("Touch Fling", roleName .. " não encontrado!", 2)
+		return
+	end
+
+	flingRunToken += 1
+	local myToken = flingRunToken
+	activeRoleTarget = roleName
+	if not savedRoleOriginCFrame then
+		savedRoleOriginCFrame = hrp.CFrame
+	end
+	hiddenfling = true
+	updateFlingButtonsUI()
+	SendNotification("Touch Fling", "Indo flingar " .. roleName .. " (" .. targetPlr.Name .. ")", 2)
+
+	local thread = coroutine.create(function()
+		runTouchFlingLoop(myToken, roleName)
+	end)
+	coroutine.resume(thread)
+end
+
+touchFlingBtn.MouseButton1Click:Connect(function()
+	if hiddenfling and activeRoleTarget == nil then
+		finishFlingMode(false, "Touch Fling Livre DESATIVADO.")
+	else
+		startFreeTouchFling()
+	end
+end)
+
+flingMurderBtn.MouseButton1Click:Connect(function()
+	if activeRoleTarget == "Murder" then
+		finishFlingMode(true, "Voltou para onde estava!")
+	else
+		startRoleTouchFling("Murder")
+	end
+end)
+
+flingSheriffBtn.MouseButton1Click:Connect(function()
+	if activeRoleTarget == "Sheriff" then
+		finishFlingMode(true, "Voltou para onde estava!")
+	else
+		startRoleTouchFling("Sheriff")
+	end
+end)
+
+-- ==============================================================================
+--   FUNÇÕES ORIGINAIS DO GATITO HUB MM2
+-- ==============================================================================
+local function MoveVerySlow(targetCF)
+	local char = LocalPlayer.Character
+	if not char or not char:FindFirstChild("HumanoidRootPart") then return end
+	local hrp = char.HumanoidRootPart
+
+	local dist = (hrp.Position - targetCF.Position).Magnitude
+	local speed = 30
+	local timeTake = dist / speed
+	if timeTake < 0.6 then timeTake = 0.6 end
+
+	pcall(function()
+		local tw = TweenService:Create(hrp, TweenInfo.new(timeTake, Enum.EasingStyle.Linear), {CFrame = targetCF})
+		tw:Play()
+		tw.Completed:Wait()
+	end)
+end
+
+-- 1. Auto Coleta de Candies / Moedas (Ultra Lento)
+local autoCollect = false
+local autoCollectBtn = CreateBtn("🍬 Ligar/Desligar Auto Coleta (Ultra Lento)")
+autoCollectBtn.MouseButton1Click:Connect(function()
+	autoCollect = not autoCollect
+	if autoCollect then
+		SendNotification("Farm", "Auto Coleta Lenta Ativada!", 2)
+	else
+		SendNotification("Farm", "Auto Coleta Desativada.", 2)
+	end
+
+	task.spawn(function()
+		while autoCollect do
+			task.wait(2.2)
+			pcall(function()
+				local container = Workspace:FindFirstChild("CoinContainer") or Workspace
+				for _, obj in pairs(container:GetDescendants()) do
+					if not autoCollect then break end
+					local nameL = obj.Name:lower()
+					if nameL == "coin" or nameL == "candy" or nameL:find("coin_") or nameL:find("candy_") then
+						local part = obj:IsA("BasePart") and obj or (obj:IsA("Model") and obj.PrimaryPart) or obj:FindFirstChild("BasePart")
+						if part then
+							MoveVerySlow(part.CFrame + Vector3.new(0, 2, 0))
+							task.wait(0.5)
+						end
+					end
+				end
+			end)
+		end
+	end)
+end)
+
+-- 2. ESP de Cargos (Murderer / Sheriff)
+local espRoles = false
+local espBtn = CreateBtn("👁️ Ligar/Desligar ESP Cargos")
+espBtn.MouseButton1Click:Connect(function()
+	espRoles = not espRoles
+	if espRoles then
+		SendNotification("ESP", "ESP de Cargos Ativado!", 2)
+	else
+		SendNotification("ESP", "ESP de Cargos Desativado.", 2)
+	end
+
+	task.spawn(function()
+		while espRoles do
+			task.wait(1)
+			pcall(function()
+				for _, p in pairs(Players:GetPlayers()) do
+					if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+						local hrp = p.Character.HumanoidRootPart
+						if not hrp:FindFirstChild("GatitoRoleESP") then
+							local bb = Instance.new("BillboardGui")
+							bb.Name = "GatitoRoleESP"
+							bb.Size = UDim2.new(0, 160, 0, 45)
+							bb.AlwaysOnTop = true
+							bb.Adornee = hrp
+
+							local lbl = Instance.new("TextLabel")
+							lbl.Size = UDim2.new(1, 0, 1, 0)
+							lbl.BackgroundTransparency = 1
+							lbl.Text = p.Name
+							lbl.TextColor3 = Color3.fromRGB(200, 200, 200)
+							lbl.TextSize = 12
+							lbl.Font = Enum.Font.GothamBold
+							lbl.TextStrokeTransparency = 0
+							lbl.Parent = bb
+							bb.Parent = hrp
+						else
+							local lbl = hrp.GatitoRoleESP:FindFirstChildOfClass("TextLabel")
+							if lbl then
+								local role = "Inocente 🟢"
+								local col = Color3.fromRGB(50, 255, 50)
+								pcall(function()
+									if playerHasRoleTool(p, "Murder") then
+										role = "MURDERER 🔪"
+										col = Color3.fromRGB(255, 40, 40)
+									elseif playerHasRoleTool(p, "Sheriff") then
+										role = "SHERIFF 🔫"
+										col = Color3.fromRGB(40, 140, 255)
+									end
+								end)
+								lbl.Text = p.Name .. "\n[" .. role .. "]"
+								lbl.TextColor3 = col
+							end
+						end
+					end
+				end
+			end)
+		end
+		if not espRoles then
+			for _, p in pairs(Players:GetPlayers()) do
+				if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+					if p.Character.HumanoidRootPart:FindFirstChild("GatitoRoleESP") then
+						p.Character.HumanoidRootPart.GatitoRoleESP:Destroy()
 					end
 				end
 			end
 		end
 	end)
-end
+end)
 
-function stopAutoSteal()
-	if stealConnection then stealConnection:Disconnect(); stealConnection = nil end
-	StealState.active = false
-	StealState.phase = "idle"
-end
-
-function updateGatitoStealBar(dt)
-	if not progressFill or not progressPct then return end
-	local recent = StealState.lastResultTime > 0 and (tick() - StealState.lastResultTime) < 1.4
-	local targetPct, targetColor, status = 0, GATITO_COLORS.ACCENT, CONFIG_AUTO_STEAL.AUTO_STEAL_ENABLED and "READY" or "IDLE"
-	if StealState.active then
-		targetPct = math.clamp((tick() - StealState.startTime) / CONFIG_AUTO_STEAL.HOLD_MAX, 0, 1)
-		if StealState.phase == "waitingRange" then
-			status = "WAITING RANGE"
-			targetColor = GATITO_COLORS.ICE
-		else
-			status = "STEALING"
-			targetColor = GATITO_COLORS.ACCENT
-		end
-	elseif recent then
-		local success = StealState.phase == "success"
-		targetPct = 1
-		status = success and "SUCCESS" or "FAILED"
-		targetColor = success and Color3.fromRGB(120, 255, 190) or Color3.fromRGB(255, 90, 120)
-	elseif StealState.phase ~= "idle" then
-		StealState.phase = "idle"
-	end
-	progressLastFill = progressLastFill + (targetPct - progressLastFill) * math.min((dt or 0.016) * 14, 1)
-	progressFill.Size = UDim2.new(progressLastFill, 0, 1, 0)
-	progressFill.BackgroundColor3 = progressFill.BackgroundColor3:Lerp(targetColor, math.min((dt or 0.016) * 8, 1))
-	progressPct.Text = status .. " |"
-	progressPct.TextColor3 = targetColor
-end
-
-task.spawn(function()
-	if startAutoStealSync() then
-		scanAllPlots()
-		while task.wait(5) do scanAllPlots() end
+-- 3. Aimbot para a Mira (Tranca no Murderer 🔪)
+local aimbotActive = false
+local aimbotBtn = CreateBtn("🎯 Ligar/Desligar Aimbot (Murderer)")
+aimbotBtn.MouseButton1Click:Connect(function()
+	aimbotActive = not aimbotActive
+	if aimbotActive then
+		SendNotification("Aimbot", "Aimbot de Murderer Ativado!", 2)
+	else
+		SendNotification("Aimbot","Aimbot Desativado.", 2)
 	end
 end)
-track(RunService.RenderStepped:Connect(updateGatitoStealBar))
-local function getGuiParent()
-	local ok, res = pcall(function()
-		return gethui and gethui()
+
+local aimbotConn = RunService.RenderStepped:Connect(function()
+	if aimbotActive then
+		pcall(function()
+			local targetPlr = findRoleTarget("Murder")
+			if targetPlr and targetPlr.Character then
+				local targetPart = targetPlr.Character:FindFirstChild("HumanoidRootPart") or targetPlr.Character:FindFirstChild("Head")
+				if targetPart then
+					Camera.CFrame = CFrame.new(Camera.CFrame.Position, targetPart.Position)
+				end
+			end
+		end)
+	end
+end)
+
+-- Função auxiliar para Voo Automático Direto até um Cargo Específico
+local function FlyToRole(roleType)
+	task.spawn(function()
+		pcall(function()
+			local char = LocalPlayer.Character
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			if not hrp then return end
+
+			local targetHRP = nil
+			for _, p in pairs(Players:GetPlayers()) do
+				if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+					local humanoid = p.Character:FindFirstChildOfClass("Humanoid")
+					if humanoid and humanoid.Health > 0 then
+						if roleType == "Sheriff" and playerHasRoleTool(p, "Sheriff") then
+							targetHRP = p.Character.HumanoidRootPart
+							break
+						elseif roleType == "Innocent" then
+							if not playerHasRoleTool(p, "Murder") and not playerHasRoleTool(p, "Sheriff") then
+								targetHRP = p.Character.HumanoidRootPart
+								break
+							end
+						end
+					end
+				end
+			end
+
+			if targetHRP then
+				SendNotification("Voo", "Voando até o " .. roleType .. "...", 1.5)
+				local dist = (hrp.Position - targetHRP.Position).Magnitude
+				local timeTake = math.clamp(dist / 100, 0.2, 2.5)
+				local tw = TweenService:Create(hrp, TweenInfo.new(timeTake, Enum.EasingStyle.Linear), {CFrame = targetHRP.CFrame + Vector3.new(0, 3, 2)})
+				tw:Play()
+				tw.Completed:Wait()
+				SendNotification("Voo", "Chegaste ao " .. roleType .. "!", 1.5)
+			else
+				SendNotification("Voo", roleType .. " não encontrado ou morto!", 2)
+			end
+		end)
 	end)
-	if ok and res then
-		return res
-	end
-	return CoreGui
 end
 
-local screenGui = Instance.new("ScreenGui")
-screenGui.Name = "GatitoHubCandyEnvy"
-screenGui.ResetOnSpawn = false
-screenGui.ZIndexBehavior = Enum.ZIndexBehavior.Sibling
-screenGui.Parent = getGuiParent()
+local flySheriffBtn = CreateBtn("✈️ Voar até o Sheriff 🔫")
+flySheriffBtn.MouseButton1Click:Connect(function()
+	FlyToRole("Sheriff")
+end)
 
-local toggleBtn = Instance.new("ImageButton")
-toggleBtn.Name = "GatitoToggle"
-toggleBtn.Size = UDim2.new(0, IsMobile and 46 or 52, 0, IsMobile and 46 or 52)
-toggleBtn.Position = UDim2.new(0, 14, 0.5, -26)
-toggleBtn.BackgroundColor3 = GATITO_COLORS.PANEL
-toggleBtn.Image = "rbxassetid://12848047580"
-toggleBtn.ScaleType = Enum.ScaleType.Fit
-toggleBtn.Parent = screenGui
-Instance.new("UICorner", toggleBtn).CornerRadius = UDim.new(1, 0)
+local flyInnocentBtn = CreateBtn("✈️ Voar até um Inocente 🟢")
+flyInnocentBtn.MouseButton1Click:Connect(function()
+	FlyToRole("Innocent")
+end)
 
-local toggleStroke = Instance.new("UIStroke", toggleBtn)
-toggleStroke.Color = GATITO_COLORS.ACCENT
-toggleStroke.Thickness = 2
-
-local mainFrame = Instance.new("Frame")
-mainFrame.Name = "MainFrame"
-mainFrame.Size = UDim2.new(0, GUI_W, 0, GUI_H)
-mainFrame.Position = UDim2.new(0.5, -GUI_W / 2, 0.5, -GUI_H / 2)
-mainFrame.BackgroundColor3 = GATITO_COLORS.BG
-mainFrame.BorderSizePixel = 0
-mainFrame.Parent = screenGui
-Instance.new("UICorner", mainFrame).CornerRadius = UDim.new(0, 12)
-
-local mainStroke = Instance.new("UIStroke", mainFrame)
-mainStroke.Color = GATITO_COLORS.ACCENT
-mainStroke.Thickness = 1.6
-
-local hdr = Instance.new("Frame")
-hdr.Name = "Header"
-hdr.Size = UDim2.new(1, 0, 0, HDR_H)
-hdr.BackgroundColor3 = GATITO_COLORS.PANEL
-hdr.BorderSizePixel = 0
-hdr.Parent = mainFrame
-Instance.new("UICorner", hdr).CornerRadius = UDim.new(0, 12)
-
-local titleLbl = Instance.new("TextLabel")
-titleLbl.Size = UDim2.new(1, -85, 0, 22)
-titleLbl.Position = UDim2.new(0, PAD, 0, 5)
-titleLbl.BackgroundTransparency = 1
-titleLbl.Text = GATITO_BRAND
-titleLbl.TextColor3 = GATITO_COLORS.TEXT
-titleLbl.TextXAlignment = Enum.TextXAlignment.Left
-titleLbl.Font = Enum.Font.GothamBold
-titleLbl.TextSize = IsMobile and 14 or 16
-titleLbl.Parent = hdr
-
-local subLbl = Instance.new("TextLabel")
-subLbl.Size = UDim2.new(1, -85, 0, 16)
-subLbl.Position = UDim2.new(0, PAD, 0, 25)
-subLbl.BackgroundTransparency = 1
-subLbl.Text = GATITO_SUB
-subLbl.TextColor3 = GATITO_COLORS.ICE
-subLbl.TextXAlignment = Enum.TextXAlignment.Left
-subLbl.Font = Enum.Font.Gotham
-subLbl.TextSize = IsMobile and 11 or 12
-subLbl.Parent = hdr
-
-local closeBtn = Instance.new("TextButton")
-closeBtn.Size = UDim2.new(0, IsMobile and 23 or 26, 0, IsMobile and 23 or 26)
-closeBtn.Position = UDim2.new(1, IsMobile and -32 or -38, 0, IsMobile and 11 or 14)
-closeBtn.BackgroundColor3 = GATITO_COLORS.CARD
-closeBtn.Text = "-"
-closeBtn.TextColor3 = GATITO_COLORS.ACCENT
-closeBtn.Font = Enum.Font.GothamBold
-closeBtn.TextSize = IsMobile and 17 or 20
-closeBtn.Parent = hdr
-Instance.new("UICorner", closeBtn).CornerRadius = UDim.new(1, 0)
-
-local lockBtn = Instance.new("TextButton")
-lockBtn.Size = UDim2.new(0, IsMobile and 34 or 42, 0, IsMobile and 23 or 26)
-lockBtn.Position = UDim2.new(1, IsMobile and -70 or -84, 0, IsMobile and 11 or 14)
-lockBtn.BackgroundColor3 = GATITO_COLORS.CARD
-lockBtn.Text = "Unlock"
-lockBtn.TextColor3 = GATITO_COLORS.ICE
-lockBtn.Font = Enum.Font.GothamBold
-lockBtn.TextSize = IsMobile and 10 or 11
-lockBtn.Parent = hdr
-Instance.new("UICorner", lockBtn).CornerRadius = UDim.new(0, 6)
-
-local contentFrame = Instance.new("ScrollingFrame")
-contentFrame.Name = "Content"
-contentFrame.Size = UDim2.new(1, -PAD * 2, 1, -(PAGE_TOP + PROGRESS_H + PAD * 2))
-contentFrame.Position = UDim2.new(0, PAD, 0, PAGE_TOP)
-contentFrame.BackgroundTransparency = 1
-contentFrame.ScrollBarThickness = 3
-contentFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
-contentFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
-contentFrame.Parent = mainFrame
-
-local listLayout = Instance.new("UIListLayout", contentFrame)
-listLayout.Padding = UDim.new(0, 6)
-listLayout.SortOrder = Enum.SortOrder.LayoutOrder
-
-modeValLbl = Instance.new("TextLabel")
-modeValLbl.Size = UDim2.new(1, 0, 0, SECTION_H)
-modeValLbl.BackgroundTransparency = 1
-modeValLbl.Font = Enum.Font.GothamBold
-modeValLbl.TextSize = 12
-modeValLbl.TextXAlignment = Enum.TextXAlignment.Left
-modeValLbl.LayoutOrder = 1
-modeValLbl.Parent = contentFrame
-refreshModeLabel()
-
-local function makeToggleRow(order, labelText, initialState, onChanged)
-	local row = Instance.new("Frame")
-	row.Size = UDim2.new(1, 0, 0, ROW_H)
-	row.BackgroundColor3 = GATITO_COLORS.CARD
-	row.LayoutOrder = order
-	row.Parent = contentFrame
-	Instance.new("UICorner", row).CornerRadius = UDim.new(0, 8)
-
-	local stroke = Instance.new("UIStroke", row)
-	stroke.Color = GATITO_COLORS.STROKE
-	stroke.Thickness = 1
-
-	local lbl = Instance.new("TextLabel")
-	lbl.Size = UDim2.new(1, -64, 1, 0)
-	lbl.Position = UDim2.new(0, 10, 0, 0)
-	lbl.BackgroundTransparency = 1
-	lbl.Text = labelText
-	lbl.TextColor3 = GATITO_COLORS.TEXT
-	lbl.TextXAlignment = Enum.TextXAlignment.Left
-	lbl.Font = Enum.Font.GothamMedium
-	lbl.TextSize = 12
-	lbl.Parent = row
-
-	local btn = Instance.new("TextButton")
-	btn.Size = UDim2.new(0, 44, 0, 22)
-	btn.Position = UDim2.new(1, -54, 0.5, -11)
-	btn.Font = Enum.Font.GothamBold
-	btn.TextSize = 11
-	btn.Parent = row
-	Instance.new("UICorner", btn).CornerRadius = UDim.new(1, 0)
-
-	local state = initialState
-	local function applyVisual(val)
-		state = val
-		btn.Text = val and "ON" or "OFF"
-		btn.BackgroundColor3 = val and GATITO_COLORS.ACCENT or GATITO_COLORS.OFF
-		btn.TextColor3 = val and GATITO_COLORS.INPUT or GATITO_COLORS.MUTED
+-- 4. Voo Automático Dinâmico (Loop de Caça ao Mais Próximo)
+local autoFlyNearest = false
+local autoFlyBtn = CreateBtn("🚀 Ligar/Desligar Voo Automático (Loop de Caça)")
+autoFlyBtn.MouseButton1Click:Connect(function()
+	autoFlyNearest = not autoFlyNearest
+	if autoFlyNearest then
+		SendNotification("Voo", "Loop de Voo para o Mais Próximo Ativado!", 2)
+	else
+		SendNotification("Voo", "Loop de Voo Desativado.", 2)
 	end
-	applyVisual(state)
 
-	track(btn.MouseButton1Click:Connect(function()
-		state = not state
-		applyVisual(state)
-		if onChanged then
-			onChanged(state)
+	task.spawn(function()
+		while autoFlyNearest do
+			task.wait(0.5)
+			pcall(function()
+				local char = LocalPlayer.Character
+				local hrp = char and char:FindFirstChild("HumanoidRootPart")
+				if not hrp then return end
+
+				local nearestTarget = nil
+				local shortestDist = math.huge
+
+				for _, p in pairs(Players:GetPlayers()) do
+					if p ~= LocalPlayer and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+						local targetHRP = p.Character.HumanoidRootPart
+						local humanoid = p.Character:FindFirstChildOfClass("Humanoid")
+
+						if humanoid and humanoid.Health > 0 then
+							local dist = (hrp.Position - targetHRP.Position).Magnitude
+							if dist < shortestDist then
+								shortestDist = dist
+								nearestTarget = targetHRP
+							end
+						end
+					end
+				end
+
+				if nearestTarget and autoFlyNearest then
+					local dist = (hrp.Position - nearestTarget.Position).Magnitude
+					local flySpeed = 100
+					local timeTake = dist / flySpeed
+					if timeTake < 0.2 then timeTake = 0.2 end
+
+					local tw = TweenService:Create(hrp, TweenInfo.new(timeTake, Enum.EasingStyle.Linear), {CFrame = nearestTarget.CFrame + Vector3.new(0, 3, 2)})
+					tw:Play()
+					tw.Completed:Wait()
+				end
+			end)
 		end
-	end))
-
-	return applyVisual
-end
-
-makeToggleRow(2, "Auto Steal", CONFIG_AUTO_STEAL.AUTO_STEAL_ENABLED, function(v)
-	CONFIG_AUTO_STEAL.AUTO_STEAL_ENABLED = v
-	if v then
-		startAutoSteal()
-	else
-		stopAutoSteal()
-	end
+	end)
 end)
 
-setAutoBatVisual = makeToggleRow(3, "Bat Aimbot", autoBatEnabled, function(v)
-	if v then
-		startBatAimbot()
-	else
-		stopBatAimbot()
-	end
-end)
-
-makeToggleRow(4, "Carry Speed", speedMode, function(v)
-	speedMode = v
-	refreshModeLabel()
-end)
-
-setInfJumpVisual = makeToggleRow(5, "Infinite Jump", infJumpEnabled, function(v)
-	infJumpEnabled = v
-end)
-
-setUnwalkVisual = makeToggleRow(6, "Unwalk", unwalkEnabled, function(v)
-	unwalkEnabled = v
-	if v then
-		startUnwalk()
-	else
-		stopUnwalk()
-	end
-end)
-
-setAntiRagVisual = makeToggleRow(7, "Anti Ragdoll", antiRagdollEnabled, function(v)
-	antiRagdollEnabled = v
-end)
-
-local progressBg = Instance.new("Frame")
-progressBg.Name = "StealProgress"
-progressBg.Size = UDim2.new(1, -PAD * 2, 0, PROGRESS_H - 10)
-progressBg.Position = UDim2.new(0, PAD, 1, -(PROGRESS_H))
-progressBg.BackgroundColor3 = GATITO_COLORS.CARD
-progressBg.ClipsDescendants = true
-progressBg.Parent = mainFrame
-Instance.new("UICorner", progressBg).CornerRadius = UDim.new(0, 8)
-
-progressFill = Instance.new("Frame")
-progressFill.Size = UDim2.new(0, 0, 1, 0)
-progressFill.BackgroundColor3 = GATITO_COLORS.ACCENT
-progressFill.BorderSizePixel = 0
-progressFill.Parent = progressBg
-
-progressPct = Instance.new("TextLabel")
-progressPct.Size = UDim2.new(1, -12, 1, 0)
-progressPct.Position = UDim2.new(0, 6, 0, 0)
-progressPct.BackgroundTransparency = 1
-progressPct.Text = "IDLE |"
-progressPct.TextColor3 = GATITO_COLORS.TEXT
-progressPct.TextXAlignment = Enum.TextXAlignment.Left
-progressPct.Font = Enum.Font.GothamBold
-progressPct.TextSize = 11
-progressPct.Parent = progressBg
-
-local dragging = false
-local dragStart, startPos
-
-track(hdr.InputBegan:Connect(function(input)
-	if uiLocked then return end
-	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-		dragging = true
-		dragStart = input.Position
-		startPos = mainFrame.Position
-	end
-end))
-
-track(UIS.InputChanged:Connect(function(input)
-	if not dragging then return end
-	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-		local delta = input.Position - dragStart
-		mainFrame.Position = UDim2.new(
-			startPos.X.Scale,
-			startPos.X.Offset + delta.X,
-			startPos.Y.Scale,
-			startPos.Y.Offset + delta.Y
-		)
-	end
-end))
-
-track(UIS.InputEnded:Connect(function(input)
-	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-		dragging = false
-	end
-end))
-
-track(closeBtn.MouseButton1Click:Connect(function()
-	mainFrame.Visible = not mainFrame.Visible
-end))
-
-track(toggleBtn.MouseButton1Click:Connect(function()
-	mainFrame.Visible = not mainFrame.Visible
-end))
-
-track(lockBtn.MouseButton1Click:Connect(function()
-	uiLocked = not uiLocked
-	lockBtn.Text = uiLocked and "Locked" or "Unlock"
-	lockBtn.TextColor3 = uiLocked and GATITO_COLORS.SECONDARY or GATITO_COLORS.ICE
-end))
-
-track(LP.CharacterAdded:Connect(function(char)
-	setupMedusa(char)
-	if unwalkEnabled then
-		stopUnwalk()
-		startUnwalk()
-	end
-end))
-
-track(UIS.InputBegan:Connect(function(input, gameProcessed)
-	if gameProcessed or _anyKeyListening then return end
-	if input.KeyCode == Enum.KeyCode.RightShift then
-		mainFrame.Visible = not mainFrame.Visible
-	end
-end))
-
-local function cleanupGatitoHub()
-	stopAutoSteal()
-	stopUnwalk()
-	disableStretchRez()
-	disableAntiLag()
-	for _, conn in ipairs(Conns) do
+-- 5. Botão Único: Pegar Gun 1 Vez & Voltar
+local grabGunBtn = CreateBtn("⚡ Pegar Gun 1 Vez & Voltar")
+grabGunBtn.MouseButton1Click:Connect(function()
+	task.spawn(function()
 		pcall(function()
-			conn:Disconnect()
+			local char = LocalPlayer.Character
+			local hrp = char and char:FindFirstChild("HumanoidRootPart")
+			if not hrp then
+				SendNotification("Erro", "Personagem não encontrado!", 2)
+				return
+			end
+
+			local gunDrop = nil
+			for _, obj in pairs(Workspace:GetDescendants()) do
+				if obj.Name == "GunDrop" then
+					gunDrop = obj:IsA("BasePart") and obj or obj:FindFirstChildWhichIsA("BasePart")
+					if gunDrop then break end
+				end
+			end
+
+			if gunDrop then
+				local originalPos = hrp.CFrame
+				SendNotification("Gun", "A apanhar a arma caída...", 1.5)
+
+				hrp.CFrame = gunDrop.CFrame + Vector3.new(0, 2, 0)
+				task.wait(0.3)
+
+				hrp.CFrame = originalPos
+				SendNotification("Gun", "Arma apanhada! De volta ao lugar.", 2)
+			else
+				SendNotification("Gun", "Nenhuma arma caída no chão!", 2)
+			end
+		end)
+	end)
+end)
+
+-- 6. Noclip Integrado (Atravessar Paredes)
+local noclipBtn = CreateBtn("👻 Ligar/Desligar Noclip")
+noclipBtn.MouseButton1Click:Connect(function()
+	noclipActive = not noclipActive
+	if noclipActive then
+		SendNotification("Noclip", "Noclip Ativado (Atravessar Paredes)!", 2)
+	else
+		SendNotification("Noclip", "Noclip Desativado.", 2)
+		setCharacterCollide(LocalPlayer.Character, true)
+	end
+end)
+
+local noclipConn = RunService.Stepped:Connect(function()
+	if noclipActive then
+		pcall(function()
+			setCharacterCollide(LocalPlayer.Character, false)
 		end)
 	end
-	table.clear(Conns)
-	if screenGui then
-		pcall(function()
-			screenGui:Destroy()
-		end)
+end)
+
+-- 7. Infinite Jump (Pulo Infinito)
+local infJumpActive = false
+local infJumpBtn = CreateBtn("🦘 Ligar/Desligar Infinite Jump")
+infJumpBtn.MouseButton1Click:Connect(function()
+	infJumpActive = not infJumpActive
+	if infJumpActive then
+		SendNotification("Infinite Jump", "Pulo Infinito Ativado!", 2)
+	else
+		SendNotification("Infinite Jump", "Pulo Infinito Desativado.", 2)
 	end
+end)
+
+local infJumpConn = UserInputService.JumpRequest:Connect(function()
+	if not infJumpActive then return end
+	pcall(function()
+		local hum = getHum(LocalPlayer)
+		if hum and hum.Health > 0 and hum:GetState() ~= Enum.HumanoidStateType.Dead then
+			hum:ChangeState(Enum.HumanoidStateType.Jumping)
+		end
+	end)
+end)
+
+ToggleButton.MouseButton1Click:Connect(function()
+	MainFrame.Visible = not MainFrame.Visible
+end)
+
+-- ==============================================================================
+--   TELA DE LOADING - GATITO HUB MM2
+-- ==============================================================================
+local activeLoadingGui = nil
+
+local function StartGatitoLoading(onComplete)
+	local playerGui = LocalPlayer:WaitForChild("PlayerGui")
+	pcall(function()
+		if playerGui:FindFirstChild("GatitoLoadingGui") then
+			playerGui.GatitoLoadingGui:Destroy()
+		end
+	end)
+
+	local loadingGui = Instance.new("ScreenGui")
+	loadingGui.Name = "GatitoLoadingGui"
+	loadingGui.ResetOnSpawn = false
+	loadingGui.DisplayOrder = 200
+	loadingGui.Parent = playerGui
+	activeLoadingGui = loadingGui
+
+	local bg = Instance.new("Frame")
+	bg.Size = UDim2.new(1, 0, 1, 0)
+	bg.BackgroundColor3 = Color3.fromRGB(10, 8, 16)
+	bg.BorderSizePixel = 0
+	bg.Parent = loadingGui
+
+	local card = Instance.new("Frame")
+	card.Size = UDim2.new(0, 310, 0, 150)
+	card.Position = UDim2.new(0.5, -155, 0.5, -75)
+	card.BackgroundColor3 = Color3.fromRGB(20, 14, 32)
+	card.BorderSizePixel = 0
+	card.Parent = bg
+
+	local cardCorner = Instance.new("UICorner")
+	cardCorner.CornerRadius = UDim.new(0, 12)
+	cardCorner.Parent = card
+
+	local cardStroke = Instance.new("UIStroke")
+	cardStroke.Color = Color3.fromRGB(175, 70, 255)
+	cardStroke.Thickness = 1.6
+	cardStroke.Parent = card
+
+	local titleLbl = Instance.new("TextLabel")
+	titleLbl.Size = UDim2.new(1, -24, 0, 26)
+	titleLbl.Position = UDim2.new(0, 12, 0, 12)
+	titleLbl.BackgroundTransparency = 1
+	titleLbl.Font = Enum.Font.GothamBlack
+	titleLbl.Text = "🐾 GATITO HUB • MM2"
+	titleLbl.TextColor3 = Color3.fromRGB(240, 215, 255)
+	titleLbl.TextSize = 15
+	titleLbl.TextXAlignment = Enum.TextXAlignment.Left
+	titleLbl.Parent = card
+
+	local statusLbl = Instance.new("TextLabel")
+	statusLbl.Size = UDim2.new(1, -80, 0, 20)
+	statusLbl.Position = UDim2.new(0, 12, 0, 44)
+	statusLbl.BackgroundTransparency = 1
+	statusLbl.Font = Enum.Font.GothamBold
+	statusLbl.Text = "Iniciando..."
+	statusLbl.TextColor3 = Color3.fromRGB(190, 155, 245)
+	statusLbl.TextSize = 11
+	statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+	statusLbl.Parent = card
+
+	local percentLbl = Instance.new("TextLabel")
+	percentLbl.Size = UDim2.new(0, 56, 0, 20)
+	percentLbl.Position = UDim2.new(1, -68, 0, 44)
+	percentLbl.BackgroundTransparency = 1
+	percentLbl.Font = Enum.Font.GothamBlack
+	percentLbl.Text = "0%"
+	percentLbl.TextColor3 = Color3.fromRGB(215, 140, 255)
+	percentLbl.TextSize = 11
+	percentLbl.TextXAlignment = Enum.TextXAlignment.Right
+	percentLbl.Parent = card
+
+	local barBg = Instance.new("Frame")
+	barBg.Size = UDim2.new(1, -24, 0, 14)
+	barBg.Position = UDim2.new(0, 12, 0, 74)
+	barBg.BackgroundColor3 = Color3.fromRGB(38, 24, 62)
+	barBg.BorderSizePixel = 0
+	barBg.Parent = card
+
+	local barBgCorner = Instance.new("UICorner")
+	barBgCorner.CornerRadius = UDim.new(1, 0)
+	barBgCorner.Parent = barBg
+
+	local barFill = Instance.new("Frame")
+	barFill.Size = UDim2.new(0, 0, 1, 0)
+	barFill.BackgroundColor3 = Color3.fromRGB(165, 60, 255)
+	barFill.BorderSizePixel = 0
+	barFill.Parent = barBg
+
+	local barFillCorner = Instance.new("UICorner")
+	barFillCorner.CornerRadius = UDim.new(1, 0)
+	barFillCorner.Parent = barFill
+
+	local tipLbl = Instance.new("TextLabel")
+	tipLbl.Size = UDim2.new(1, -24, 0, 22)
+	tipLbl.Position = UDim2.new(0, 12, 0, 102)
+	tipLbl.BackgroundTransparency = 1
+	tipLbl.Font = Enum.Font.Gotham
+	tipLbl.Text = "Carregando Touch Fling, ESP e funções..."
+	tipLbl.TextColor3 = Color3.fromRGB(160, 150, 180)
+	tipLbl.TextSize = 10
+	tipLbl.TextXAlignment = Enum.TextXAlignment.Left
+	tipLbl.Parent = card
+
+	local steps = {
+		{ pct = 0.30, label = "30%", status = "Preparando serviços...", dur = 0.35 },
+		{ pct = 0.65, label = "65%", status = "Carregando módulos MM2...", dur = 0.45 },
+		{ pct = 1.00, label = "100%", status = "Concluído!", dur = 0.35 },
+	}
+
+	task.spawn(function()
+		for _, item in ipairs(steps) do
+			statusLbl.Text = item.status
+			percentLbl.Text = item.label
+			local tw = TweenService:Create(
+				barFill,
+				TweenInfo.new(item.dur, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+				{ Size = UDim2.new(item.pct, 0, 1, 0) }
+			)
+			tw:Play()
+			tw.Completed:Wait()
+		end
+
+		if type(onComplete) == "function" then
+			pcall(onComplete)
+		end
+
+		pcall(function()
+			loadingGui:Destroy()
+		end)
+		if activeLoadingGui == loadingGui then
+			activeLoadingGui = nil
+		end
+	end)
 end
 
-env.__GatitoCandyEnvyCleanup = cleanupGatitoHub
+StartGatitoLoading(function()
+	ToggleButton.Visible = true
+	MainFrame.Visible = true
+	SendNotification("Gatito Hub", "Gatito Hub MM2 + Touch Fling carregado!", 3)
+end)
+
+local function cleanupHub()
+	autoCollect = false
+	espRoles = false
+	aimbotActive = false
+	autoFlyNearest = false
+	noclipActive = false
+	infJumpActive = false
+	finishFlingMode(false)
+
+	pcall(function() aimbotConn:Disconnect() end)
+	pcall(function() noclipConn:Disconnect() end)
+	pcall(function() infJumpConn:Disconnect() end)
+	pcall(function() ScreenGui:Destroy() end)
+	pcall(function() NotificationHolder:Destroy() end)
+	pcall(function() if activeLoadingGui then activeLoadingGui:Destroy() end end)
+end
+
+CloseBtn.MouseButton1Click:Connect(cleanupHub)
+env.__GatitoHubMM2Cleanup = cleanupHub
